@@ -1,0 +1,297 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    background: radial-gradient(
+        circle at center,
+        #300020,
+        #100014 60%,
+        #050008
+    );
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+}
+
+/* Heading */
+
+header {
+    padding: 25px 10px;
+}
+
+header h1 {
+    color: #ff4eaa;
+    font-size: clamp(23px, 4vw, 42px);
+    text-shadow: 0 0 15px #ff0088;
+}
+
+/* Name input area */
+
+.form-box {
+    width: 94%;
+    max-width: 1100px;
+    margin: auto;
+    padding: 20px;
+    border: 2px solid #ff36bb;
+    border-radius: 25px;
+    box-shadow: 0 0 25px #ff008855;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+}
+
+input {
+    flex: 1 1 180px;
+    min-width: 0;
+    padding: 15px;
+    border-radius: 30px;
+    border: 2px solid #d64aff;
+    outline: none;
+    background: #16091f;
+    color: white;
+    font-size: 17px;
+}
+
+input:focus {
+    box-shadow: 0 0 15px #ff36bb;
+}
+
+button {
+    padding: 13px 22px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(45deg, #ff0066, #a000ff);
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 0 15px #ff0088;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.07);
+    box-shadow: 0 0 25px #ff00cc;
+}
+
+/* Main area */
+
+.love-area {
+    min-height: 520px;
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    gap: 15px;
+    padding: 30px 10px;
+    flex-wrap: wrap;
+}
+
+.side-message {
+    max-width: 220px;
+    color: #ffb0db;
+}
+
+.side-message h2 {
+    font-size: 25px;
+    color: #ff65b9;
+    text-shadow: 0 0 15px #ff0088;
+}
+
+.side-message p {
+    margin-top: 15px;
+    font-size: 18px;
+}
+
+/* 3D Heart Stage */
+
+.heart-stage {
+    width: min(420px, 90vw);
+    height: 390px;
+    display: grid;
+    place-items: center;
+    perspective: 1000px;
+    touch-action: none;
+    cursor: grab;
+}
+
+.heart-stage:active {
+    cursor: grabbing;
+}
+
+.heart-pulse {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    animation: heartbeat 1.5s infinite ease-in-out;
+}
+
+.heart-rotor {
+    position: relative;
+    width: 320px;
+    height: 320px;
+    transform-style: preserve-3d;
+    transform: rotateX(-10deg) rotateY(0deg);
+}
+
+/* Heart shape layers */
+
+.heart-layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    backface-visibility: visible;
+    filter: drop-shadow(0 0 3px #ff0066);
+}
+
+.heart-layer path {
+    stroke: #ff8abb;
+    stroke-width: 2;
+}
+
+.heart-layer.front {
+    filter:
+        drop-shadow(0 0 12px #ff0066)
+        drop-shadow(0 0 30px #ff0088);
+}
+
+/* Names inside heart */
+
+.heart-names {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 75%;
+    transform: translate(-50%, -50%) translateZ(32px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    pointer-events: none;
+    font-size: clamp(20px, 4vw, 30px);
+    font-weight: bold;
+    color: white;
+    text-shadow: 0 0 10px #ff0055, 0 0 20px #ff0055;
+    overflow-wrap: anywhere;
+}
+
+.heart-symbol {
+    color: #ffda5c;
+    font-size: 45px;
+    animation: symbolBeat 0.8s infinite alternate;
+}
+
+/* Animations */
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.06);
+    }
+}
+
+@keyframes symbolBeat {
+    from { transform: scale(0.8); }
+    to { transform: scale(1.2); }
+}
+
+/* Stars */
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: -1;
+}
+
+.star {
+    position: absolute;
+    color: #ff4cbd;
+    animation: floatUp linear infinite;
+    text-shadow: 0 0 12px #ff0088;
+}
+
+@keyframes floatUp {
+    from {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(-100px) rotate(360deg);
+        opacity: 1;
+    }
+}
+
+/* Bottom */
+
+.instruction {
+    color: #ffc3e6;
+    margin: 10px;
+}
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    padding: 20px;
+}
+
+.footer {
+    padding: 20px;
+    color: #ff78c5;
+}
+
+/* Mobile Responsive */
+
+@media(max-width: 650px) {
+
+    header {
+        padding: 20px 5px;
+    }
+
+    .form-box {
+        flex-direction: column;
+    }
+
+    input, .form-box button {
+        width: 100%;
+    }
+
+    .love-area {
+        gap: 15px;
+        min-height: auto;
+    }
+
+    .heart-stage {
+        order: 1;
+        height: 330px;
+    }
+
+    .side-message {
+        order: 2;
+        max-width: 45%;
+    }
+
+    .heart-rotor {
+        width: 270px;
+        height: 270px;
+    }
+
+    .controls button {
+        flex: 1 1 40%;
+    }
+}
